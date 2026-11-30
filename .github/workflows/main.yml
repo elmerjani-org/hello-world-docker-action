@@ -1,0 +1,24 @@
+name: Test docker container action
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test-docker-action:
+    name: Test custom docker container action
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Say hello
+        id: hello
+        uses: ./
+        with:
+          who-to-greet: Mohamed El-Merjani
+
+      - name: Print time of action
+        run: echo "the time was ${{ steps.hello.outputs.tile }}"
